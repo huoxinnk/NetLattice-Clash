@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: netlattice_clash
+name: NetLattice Clash
+summary: Mihomo 按应用自动代理：打开选中应用自动连接，全部退出约 20 秒后停止；含 WebUI 与桌面启动器。
+description: README.md
+license: MIT
+homepage: https://github.com/huoxinnk/NetLattice-Clash
+support: https://github.com/huoxinnk/NetLattice-Clash/issues
+tags: [network, proxy, vpn, webui, kernelsu, magisk, apatch]
+icon: webui/icon.png
+authors:
+  - name: 惑心nk
+    url: https://github.com/huoxinnk
+compatibility:
+  androidMinApi: 25
+  architectures: [arm64-v8a]
+release:
+  assetPattern: "NetLattice-Clash-*.zip"
