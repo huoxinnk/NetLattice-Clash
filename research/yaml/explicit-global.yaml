@@ -1,0 +1,40 @@
+# Research fixture: explicit user-defined GLOBAL selector (no auto-GLOBAL).
+mixed-port: 0
+allow-lan: false
+mode: global
+log-level: info
+external-controller: 127.0.0.1:19092
+secret: "research-secret"
+tun:
+  enable: false
+dns:
+  enable: false
+proxies:
+  - name: "节点A"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+  - name: "节点B"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+proxy-groups:
+  - name: GLOBAL
+    type: select
+    proxies:
+      - "节点选择"
+      - "自动选择"
+      - "节点A"
+      - "节点B"
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "节点A"
+      - "节点B"
+  - name: "自动选择"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    proxies:
+      - "节点A"
+      - "节点B"

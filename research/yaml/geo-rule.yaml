@@ -1,0 +1,19 @@
+# Research fixture: does `-t` need GeoIP/GeoSite when a rule references them?
+# Deliberately used with a clean home dir that has no geoip.dat/geosite.dat.
+mixed-port: 0
+mode: rule
+log-level: info
+tun:
+  enable: false
+dns:
+  enable: false
+proxies:
+  - name: "节点A"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+proxy-groups: []
+rules:
+  - GEOIP,CN,DIRECT
+  - GEOSITE,cn,DIRECT
+  - MATCH,DIRECT

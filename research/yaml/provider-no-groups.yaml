@@ -1,0 +1,10 @@
+# Research fixture: only a provider, no proxy-groups at all.
+mixed-port: 0
+mode: global
+tun:
+  enable: false
+proxies: []
+proxy-providers:
+  local:
+    type: file
+    path: local-provider.yaml

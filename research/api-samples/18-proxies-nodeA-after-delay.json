@@ -1,0 +1,67 @@
+{
+  "request": "18-proxies-nodeA-after-delay.json",
+  "http_status": 200,
+  "elapsed_ms": 0.6,
+  "body": {
+    "alive": false,
+    "dialer-proxy": "",
+    "extra": {
+      "http://127.0.0.1:1/": {
+        "alive": false,
+        "history": [
+          {
+            "time": "2026-12-29T12:41:21.3170602+08:00",
+            "delay": 0
+          }
+        ]
+      },
+      "https://www.gstatic.com/generate_204": {
+        "alive": false,
+        "history": [
+          {
+            "time": "2026-12-29T12:41:17.7765567+08:00",
+            "delay": 0
+          },
+          {
+            "time": "2026-12-29T12:41:21.1211336+08:00",
+            "delay": 0
+          },
+          {
+            "time": "2026-12-29T12:41:21.3205823+08:00",
+            "delay": 0
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "time": "2026-12-29T12:41:17.7765567+08:00",
+        "delay": 0
+      },
+      {
+        "time": "2026-12-29T12:41:21.1211336+08:00",
+        "delay": 0
+      },
+      {
+        "time": "2026-12-29T12:41:21.3170602+08:00",
+        "delay": 0
+      },
+      {
+        "time": "2026-12-29T12:41:21.3205823+08:00",
+        "delay": 0
+      }
+    ],
+    "id": "69075419-f69b-4320-8bc9-9d4eca70e43d",
+    "interface": "",
+    "mptcp": false,
+    "name": "节点A",
+    "provider-name": "",
+    "routing-mark": 0,
+    "smux": false,
+    "tfo": false,
+    "type": "Socks5",
+    "udp": false,
+    "uot": false,
+    "xudp": false
+  }
+}

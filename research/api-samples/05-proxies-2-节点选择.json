@@ -1,0 +1,31 @@
+{
+  "request": "05-proxies-2-节点选择.json",
+  "http_status": 200,
+  "elapsed_ms": 0.4,
+  "body": {
+    "alive": true,
+    "all": [
+      "节点A",
+      "节点B"
+    ],
+    "dialer-proxy": "",
+    "emptyFallback": "COMPATIBLE",
+    "extra": {},
+    "hidden": false,
+    "history": [],
+    "icon": "",
+    "interface": "",
+    "mptcp": false,
+    "name": "节点选择",
+    "now": "节点A",
+    "provider-name": "",
+    "routing-mark": 0,
+    "smux": false,
+    "testUrl": "",
+    "tfo": false,
+    "type": "Selector",
+    "udp": false,
+    "uot": false,
+    "xudp": false
+  }
+}

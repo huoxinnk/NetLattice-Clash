@@ -1,0 +1,8 @@
+{
+  "request": "17-proxies-nodeA-delay.json",
+  "http_status": 503,
+  "elapsed_ms": 0.6,
+  "body": {
+    "message": "An error occurred in the delay test"
+  }
+}

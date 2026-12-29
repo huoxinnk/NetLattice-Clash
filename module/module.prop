@@ -1,0 +1,6 @@
+id=netlattice_clash
+name=NetLattice Clash
+version=v0.1.4
+versionCode=5
+author=惑心nk
+description=[NetLattice Clash] Mihomo 按应用自动代理：打开选定的应用自动连接，全部退出约 20 秒后停止；刷入时自动安装快捷方式（桌面图标）；含应用/订阅/节点/日志 WebUI，支持强行停止。

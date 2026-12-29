@@ -1,0 +1,80 @@
+# Near-final runtime config fixture, mirroring src/config.go runtimeHeader.
+# Validated on Windows with `mihomo -t` only (TUN is never started here).
+mode: global
+log-level: info
+ipv6: true
+allow-lan: false
+bind-address: 127.0.0.1
+external-controller: 127.0.0.1:19090
+secret: "research-secret"
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: off
+profile:
+  store-selected: true
+  store-fake-ip: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.local"
+    - "localhost.ptlogin2.qq.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+tun:
+  enable: true
+  stack: mixed
+  device: mnclash0
+  mtu: 9000
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  auto-redirect: false
+  include-interface:
+    - lo
+  include-package:
+    - com.example.one
+    - com.example.two
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  iproute2-table-index: 2023
+  iproute2-rule-index: 12000
+
+proxies:
+  - name: "节点A"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+  - name: "节点B"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "节点A"
+      - "节点B"
+  - name: "自动选择"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "节点A"
+      - "节点B"

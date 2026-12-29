@@ -1,0 +1,1 @@
+{"alive":true,"all":["DIRECT","REJECT","提供商选择","提供商自动"],"dialer-proxy":"","emptyFallback":"COMPATIBLE","extra":{},"hidden":false,"history":[],"icon":"","interface":"","mptcp":false,"name":"GLOBAL","now":"DIRECT","provider-name":"","routing-mark":0,"smux":false,"testUrl":"","tfo":false,"type":"Selector","udp":true,"uot":false,"xudp":false}

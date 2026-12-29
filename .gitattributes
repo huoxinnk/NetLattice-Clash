@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.jar binary
+*.zip binary
+*.gz binary
+*.apk binary
+*.p12 binary
+*.jks binary
+*.exe binary
+assets/mihomo binary

@@ -1,0 +1,8 @@
+{
+  "request": "16-group-node-delay.json",
+  "http_status": 404,
+  "elapsed_ms": 0.4,
+  "body": {
+    "message": "Resource not found"
+  }
+}

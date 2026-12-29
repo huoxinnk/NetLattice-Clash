@@ -1,0 +1,33 @@
+# Research fixture: explicit GLOBAL mixing inline proxies, a group and a provider.
+# Home dir must contain local-provider.yaml.
+mixed-port: 0
+allow-lan: false
+mode: global
+log-level: info
+external-controller: 127.0.0.1:19094
+secret: "research-secret"
+tun:
+  enable: false
+dns:
+  enable: false
+proxies:
+  - name: "节点A"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+proxy-providers:
+  local:
+    type: file
+    path: local-provider.yaml
+proxy-groups:
+  - name: GLOBAL
+    type: select
+    proxies:
+      - "节点选择"
+      - "节点A"
+    use:
+      - local
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "节点A"

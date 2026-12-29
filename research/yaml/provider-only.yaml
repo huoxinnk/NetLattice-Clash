@@ -1,0 +1,35 @@
+# Research fixture: no inline `proxies`; only a file proxy-provider.
+# Home dir must contain local-provider.yaml (resolved relative to -d / C.Path.HomeDir).
+mixed-port: 0
+allow-lan: false
+mode: global
+log-level: info
+external-controller: 127.0.0.1:19091
+secret: "research-secret"
+tun:
+  enable: false
+dns:
+  enable: false
+proxies: []
+
+proxy-providers:
+  local:
+    type: file
+    path: local-provider.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: "提供商选择"
+    type: select
+    use:
+      - local
+  - name: "提供商自动"
+    type: url-test
+    use:
+      - local
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50

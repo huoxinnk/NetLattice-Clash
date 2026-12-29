@@ -1,0 +1,35 @@
+{
+  "request": "07-proxies-GLOBAL-after-group.json",
+  "http_status": 200,
+  "elapsed_ms": 0.5,
+  "body": {
+    "alive": true,
+    "all": [
+      "DIRECT",
+      "REJECT",
+      "节点A",
+      "节点B",
+      "节点选择",
+      "自动选择"
+    ],
+    "dialer-proxy": "",
+    "emptyFallback": "COMPATIBLE",
+    "extra": {},
+    "hidden": false,
+    "history": [],
+    "icon": "",
+    "interface": "",
+    "mptcp": false,
+    "name": "GLOBAL",
+    "now": "节点选择",
+    "provider-name": "",
+    "routing-mark": 0,
+    "smux": false,
+    "testUrl": "",
+    "tfo": false,
+    "type": "Selector",
+    "udp": false,
+    "uot": false,
+    "xudp": false
+  }
+}

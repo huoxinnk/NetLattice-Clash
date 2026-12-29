@@ -1,0 +1,8 @@
+{
+  "request": "11-version-no-auth.json",
+  "http_status": 401,
+  "elapsed_ms": 1.1,
+  "body": {
+    "message": "Unauthorized"
+  }
+}

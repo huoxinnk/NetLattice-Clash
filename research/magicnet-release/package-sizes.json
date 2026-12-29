@@ -1,0 +1,55 @@
+{
+  "version": "v1.9.39",
+  "removed_build_cache_bytes": 19044672,
+  "core_bytes": 3488720,
+  "installer_bytes": 3488720,
+  "core_limit_bytes": 12582912,
+  "full_bytes": 53157154,
+  "components": [
+    {
+      "id": "bin-curl",
+      "bytes": 2916355,
+      "sha256": "da48f29f3643cedff47b1b9f05837bb8be319d6cdc44a39a8738faa50baea575"
+    },
+    {
+      "id": "bin-jq",
+      "bytes": 796214,
+      "sha256": "64b47114d97556740c0994d1520fef6eb438ff919ae9eae2d47f3948269bd8a2"
+    },
+    {
+      "id": "bin-magicnet-cli",
+      "bytes": 1305287,
+      "sha256": "7b534e353056643a258f8289e2bb0dc243fa8846a84adb4926a5705fd1264293"
+    },
+    {
+      "id": "bin-proxylink",
+      "bytes": 2775320,
+      "sha256": "adf05d6e1355ce97f0695e88578dab40e9b82474f1a8a4ad6dafdcc5c0ab5bf5"
+    },
+    {
+      "id": "bin-sing-box",
+      "bytes": 27536081,
+      "sha256": "f931d3bab663aa4f6257a6f47c7d0a42040330a9adfc6ec29dae542b878df0da"
+    },
+    {
+      "id": "bin-yq",
+      "bytes": 5564364,
+      "sha256": "c002caee927f0ba3c38cd4b6dc6532b0c2c3cff6b70651cec3ff48c3fb12156b"
+    },
+    {
+      "id": "rules",
+      "bytes": 3891911,
+      "sha256": "9982daa7fd4b2b78198cbd21943da568aa2a1879c211d28516ad5ca9df1084c9"
+    },
+    {
+      "id": "webui",
+      "bytes": 687881,
+      "sha256": "b57cf4f06aa931279630acb61fff0090bead52d30fceaef509bf42689b42caab"
+    },
+    {
+      "id": "zashboard",
+      "bytes": 2890078,
+      "sha256": "8cb9b6fb304463a13e8e90204d9c19057b12cf40b496ba77c93c4be21e1eb438"
+    }
+  ]
+}

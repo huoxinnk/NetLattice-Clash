@@ -1,0 +1,8 @@
+{
+  "request": "13-group-GLOBAL-delay-3000.json",
+  "http_status": 200,
+  "elapsed_ms": 194.9,
+  "body": {
+    "DIRECT": 193
+  }
+}

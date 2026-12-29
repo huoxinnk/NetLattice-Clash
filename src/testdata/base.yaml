@@ -1,0 +1,67 @@
+port: 7890
+socks-port: 7891
+mixed-port: 7892
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: debug
+ipv6: false
+external-controller: 0.0.0.0:9090
+secret: "subscription-secret"
+unified-delay: false
+geodata-mode: true
+geo-auto-update: true
+interface-name: wlan0
+routing-mark: 666
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,🚀 节点选择
+rule-providers:
+  cn:
+    type: http
+    behavior: domain
+    url: https://example.invalid/cn.yaml
+    path: ./cn.yaml
+sub-rules:
+  sub: ["DOMAIN,example.com,DIRECT"]
+listeners:
+  - name: extra
+    type: mixed
+    port: 7893
+ntp:
+  enable: true
+  server: time.example.invalid
+dns:
+  enable: false
+  nameserver: [8.8.8.8]
+tun:
+  enable: false
+  device: from-subscription
+profile:
+  store-selected: false
+proxies:
+  - name: 香港 01
+    type: ss
+    server: 127.0.0.1
+    port: 8388
+    cipher: aes-128-gcm
+    password: test-password
+  - name: 新加坡 01
+    type: vmess
+    server: 127.0.0.1
+    port: 10086
+    uuid: 11111111-1111-4111-8111-111111111111
+    alterId: 0
+    cipher: auto
+proxy-groups:
+  - name: GLOBAL
+    type: select
+    proxies: [DIRECT, 香港 01]
+  - name: 🚀 节点选择
+    type: select
+    proxies: [香港 01, 新加坡 01]
+  - name: ♻️ 自动选择
+    type: url-test
+    proxies: [香港 01, 新加坡 01]
+    url: https://www.gstatic.com/generate_204
+    interval: 300

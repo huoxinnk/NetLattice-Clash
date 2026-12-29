@@ -1,0 +1,9 @@
+{
+  "request": "01-version.json",
+  "http_status": 200,
+  "elapsed_ms": 11.2,
+  "body": {
+    "meta": true,
+    "version": "v1.19.36"
+  }
+}

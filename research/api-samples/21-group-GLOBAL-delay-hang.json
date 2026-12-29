@@ -1,0 +1,8 @@
+{
+  "request": "21-group-GLOBAL-delay-hang.json",
+  "http_status": 504,
+  "elapsed_ms": 1501.7,
+  "body": {
+    "message": "get delay: all proxies timeout"
+  }
+}

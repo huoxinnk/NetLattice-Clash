@@ -1,0 +1,33 @@
+{
+  "request": "05-proxies-1-自动选择.json",
+  "http_status": 200,
+  "elapsed_ms": 0.6,
+  "body": {
+    "alive": true,
+    "all": [
+      "节点A",
+      "节点B"
+    ],
+    "dialer-proxy": "",
+    "emptyFallback": "COMPATIBLE",
+    "expectedStatus": "*",
+    "extra": {},
+    "fixed": "",
+    "hidden": false,
+    "history": [],
+    "icon": "",
+    "interface": "",
+    "mptcp": false,
+    "name": "自动选择",
+    "now": "节点A",
+    "provider-name": "",
+    "routing-mark": 0,
+    "smux": false,
+    "testUrl": "https://www.gstatic.com/generate_204",
+    "tfo": false,
+    "type": "URLTest",
+    "udp": false,
+    "uot": false,
+    "xudp": false
+  }
+}

@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-pref="system">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="NetLattice Clash — Mihomo 按应用自动代理的 KernelSU 模块 WebUI">
+  <title>NetLattice Clash</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <script src="./modules/compat.js"></script>
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Static icon sprite. Only presentation attributes live here; all dynamic text is rendered via textContent. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h4l2.2-6 4.6 12L16 12h5"/>
+      </symbol>
+      <symbol id="i-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l2-2a4.5 4.5 0 0 0-6.36-6.36l-1.1 1.1"/>
+        <path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-2 2A4.5 4.5 0 0 0 12 18.86l1.1-1.1"/>
+      </symbol>
+      <symbol id="i-nodes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="2.4"/>
+        <circle cx="5" cy="19" r="2.4"/>
+        <circle cx="19" cy="19" r="2.4"/>
+        <path d="m10.6 7.1-4.2 9.8M13.4 7.1l4.2 9.8M7.4 19h9.2"/>
+      </symbol>
+      <symbol id="i-logs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+        <path d="m7 9 3 3-3 3"/>
+        <path d="M12.5 15H17"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12.5" rx="2.5"/>
+        <path d="M8.5 20h7M12 16.5V20"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 11a8 8 0 0 0-14.3-4.4L4 8.5M4 4v4.5h4.5"/>
+        <path d="M4 13a8 8 0 0 0 14.3 4.4L20 15.5M20 20v-4.5h-4.5"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="m16 16 4.5 4.5"/>
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/>
+        <path d="M4 15.5v2.5A2 2 0 0 0 6 20h12a2 2 0 0 0 2-2v-2.5"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/>
+        <path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/>
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h7l5 5v13H6z"/>
+        <path d="M13 3v5h5"/>
+        <path d="M9 13h6M9 16.5h4"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5 10-11"/>
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4 2.8 19.5h18.4Z"/>
+        <path d="M12 9.5v4.5"/>
+        <circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5.5"/>
+        <circle cx="12" cy="7.6" r=".7" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2"/>
+        <path d="M15.5 8.5V6A2 2 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2 2 0 0 0 6 15.5h2.5"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h15M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="7" width="10" height="10" rx="2.5"/>
+        <path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="NetLattice Clash · 返回概览">
+        <img class="brand-icon" src="./icon.png" alt="" width="42" height="42" decoding="async">
+        <span class="brand-copy">
+          <span class="brand-name">NetLattice <span class="brand-clash">Clash</span><span class="preview-pill" id="preview-pill" hidden>预览</span></span>
+          <span class="brand-sub">Mihomo · 按应用自动代理</span>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换外观主题" title="切换外观主题">
+          <span class="theme-icon theme-icon-light"><svg class="icon" width="19" height="19" aria-hidden="true"><use href="#i-sun"></use></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" width="19" height="19" aria-hidden="true"><use href="#i-moon"></use></svg></span>
+          <span class="theme-icon theme-icon-system"><svg class="icon" width="19" height="19" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+        </button>
+      </div>
+    </div>
+    <div class="tabs-wrap" id="tabs-wrap">
+      <nav class="tabs" id="tablist" role="tablist" aria-label="NetLattice Clash 页面">
+        <button class="tab" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="page-overview" data-tab="overview" tabindex="0">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-overview"></use></svg><span>概览</span>
+        </button>
+        <button class="tab" id="tab-apps" type="button" role="tab" aria-selected="false" aria-controls="page-apps" data-tab="apps" tabindex="-1">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-apps"></use></svg><span>应用</span>
+        </button>
+        <button class="tab" id="tab-subscription" type="button" role="tab" aria-selected="false" aria-controls="page-subscription" data-tab="subscription" tabindex="-1">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-link"></use></svg><span>订阅</span>
+        </button>
+        <button class="tab" id="tab-nodes" type="button" role="tab" aria-selected="false" aria-controls="page-nodes" data-tab="nodes" tabindex="-1">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-nodes"></use></svg><span>节点</span>
+        </button>
+        <button class="tab" id="tab-logs" type="button" role="tab" aria-selected="false" aria-controls="page-logs" data-tab="logs" tabindex="-1">
+          <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-logs"></use></svg><span>日志</span>
+        </button>
+        <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main" tabindex="-1">
+    <noscript><p class="noscript">此 WebUI 需要启用 JavaScript 才能运行。</p></noscript>
+
+    <section class="unsupported" id="unsupported" hidden aria-labelledby="unsupported-title">
+      <span class="unsupported-mark" aria-hidden="true"><svg class="icon" width="26" height="26"><use href="#i-chip"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>KERNELSU WEBUI</p>
+      <h1 class="unsupported-title" id="unsupported-title">请通过 KernelSU 模块 WebUI 打开</h1>
+      <p class="unsupported-text" id="unsupported-text">此页面需要运行在 KernelSU 管理器的模块 WebUI 中，才能通过 <code>window.ksu.exec</code> 调用本机控制器。当前页面没有检测到该接口。</p>
+      <ul class="unsupported-list">
+        <li><span class="mono-index" aria-hidden="true">01</span><span>在 KernelSU 管理器中打开 NetLattice Clash 模块的 WebUI。</span></li>
+        <li><span class="mono-index" aria-hidden="true">02</span><span>本界面不会在普通浏览器中读取或伪造设备数据。</span></li>
+      </ul>
+      <p class="unsupported-preview" id="unsupported-preview">
+        <a class="btn btn-secondary" href="?demo=1">打开本地预览（模拟数据）</a>
+        <span>仅用于界面预览，不会执行任何设备命令。</span>
+      </p>
+    </section>
+
+    <div class="preview-bar" id="preview-bar" hidden>
+      <p class="preview-text"><span class="preview-tag">预览</span><span>当前为模拟数据，不会执行任何设备命令。真机请通过 KernelSU 模块 WebUI 打开。</span></p>
+      <label class="preview-scenario" for="demo-scenario"><span>演示场景</span><select id="demo-scenario"></select></label>
+    </div>
+
+    <div class="notice-host global-banners" id="global-banners" hidden></div>
+
+    <div id="pages">
+      <!-- ============================== 概览 ============================== -->
+      <section class="page overview-page" id="page-overview" role="tabpanel" aria-labelledby="tab-overview" data-page="overview">
+        <article class="hero" id="overview-hero" aria-labelledby="hero-title">
+          <div class="hero-top">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>AUTO PROXY · 自动代理</p>
+            <div class="signal" id="hero-signal" role="status" aria-live="polite">
+              <span class="signal-dot" aria-hidden="true"></span><span id="hero-signal-text">读取中</span>
+            </div>
+          </div>
+          <h1 class="hero-title" id="hero-title">正在读取状态</h1>
+          <p class="hero-desc" id="hero-desc">正在读取守护服务与内核状态，请稍候。</p>
+          <div class="hero-actions" id="hero-actions"></div>
+          <div class="notice-host hero-alerts" id="hero-alerts" hidden></div>
+        </article>
+
+        <div class="facts" role="group" aria-label="关键状态">
+          <div class="fact">
+            <p class="fact-label"><span class="fact-index" aria-hidden="true">01</span>当前出口</p>
+            <p class="fact-value" id="fact-exit">—</p>
+            <p class="fact-sub" id="fact-exit-sub">读取中</p>
+          </div>
+          <div class="fact">
+            <p class="fact-label"><span class="fact-index" aria-hidden="true">02</span>已选应用</p>
+            <p class="fact-value" id="fact-apps">—</p>
+            <p class="fact-sub" id="fact-apps-sub">读取中</p>
+          </div>
+          <div class="fact">
+            <p class="fact-label"><span class="fact-index" aria-hidden="true">03</span>保持连接</p>
+            <p class="fact-value" id="fact-tracked">—</p>
+            <p class="fact-sub" id="fact-tracked-sub">读取中</p>
+          </div>
+          <div class="fact">
+            <p class="fact-label"><span class="fact-index" aria-hidden="true">04</span>内核</p>
+            <p class="fact-value" id="fact-engine">—</p>
+            <p class="fact-sub" id="fact-engine-sub">读取中</p>
+          </div>
+        </div>
+
+        <section class="panel tracked-panel" id="tracked-panel" hidden aria-labelledby="tracked-heading">
+          <div class="panel-head">
+            <h2 class="section-title" id="tracked-heading">保持连接的应用</h2>
+            <span class="mono-note" id="tracked-note"></span>
+          </div>
+          <p class="panel-hint">这些应用本次已打开且进程仍存活；全部彻底退出后约 20 秒断开并拆除 TUN，期间重新打开任一选中应用可继续。点击应用可强行停止；Google Play 服务退到后台约 30 秒后不再保活。</p>
+          <ul class="chips" id="tracked-chips" aria-label="保持连接的应用"></ul>
+        </section>
+
+        <section class="how" aria-labelledby="how-title">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>HOW IT WORKS · 自动语义</p>
+            <h2 class="section-title" id="how-title">它是怎么工作的</h2>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>打开选中应用</h3>
+              <p>自动启动 Mihomo 与 TUN，建立代理通道，无需手动开关。</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>切到后台</h3>
+              <p>连接保持；打开其他选中应用时，内核不会重启。</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>全部彻底退出</h3>
+              <p>所有已打开的选中应用进程消失后，再保留约 20 秒；期间重新打开任一选中应用可继续，否则断开并拆除 TUN。</p>
+            </li>
+          </ol>
+          <p class="footnote"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-info"></use></svg><span>以应用进程完全退出为准；系统缓存进程也算仍在运行。全部退出后保留约 20 秒，便于在应用之间切换。可在系统设置或概览中对应用“强行停止”。</span></p>
+        </section>
+
+        <section class="panel session-panel" id="session-panel" aria-label="当前会话">
+          <div class="session-item">
+            <p class="fact-label">当前前台</p>
+            <p class="session-value" id="session-foreground">—</p>
+            <p class="session-sub" id="session-foreground-sub"></p>
+          </div>
+          <div class="session-item">
+            <p class="fact-label">最近变化</p>
+            <p class="session-value" id="session-change">—</p>
+            <p class="session-sub" id="session-change-sub"></p>
+          </div>
+          <div class="session-item">
+            <p class="fact-label">守护服务</p>
+            <p class="session-value" id="session-daemon">—</p>
+            <p class="session-sub" id="session-daemon-sub"></p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================== 应用 ============================== -->
+      <section class="page apps-page" id="page-apps" role="tabpanel" aria-labelledby="tab-apps" data-page="apps" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>APPS · 应用范围</p>
+          <h1 class="page-title">哪些应用需要自动代理</h1>
+          <p class="page-desc">打开选中的应用时自动启动代理；切到后台不会断开；所有已打开的选中应用彻底退出进程后，再等待约 20 秒关闭代理。未选中的应用保持直连。</p>
+        </header>
+
+        <div class="notice-host" id="apps-notices" hidden></div>
+
+        <article class="panel selected-apps-panel" id="selected-apps-panel" aria-labelledby="selected-apps-heading" hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow eyebrow-inline"><span class="eyebrow-mark" aria-hidden="true"></span>SELECTED · 已选应用</p>
+              <h2 class="section-title" id="selected-apps-heading" tabindex="-1">已选应用</h2>
+            </div>
+            <div class="panel-actions">
+              <span class="selected-apps-count" id="selected-apps-count" aria-live="polite">0 个</span>
+              <button class="btn btn-ghost btn-compact" id="selected-apps-clean" type="button" hidden>
+                移除已卸载的 <span id="selected-apps-missing-count">0</span> 个
+              </button>
+            </div>
+          </div>
+          <p class="selected-apps-desc">这里列出当前已选应用，可逐个移除；修改在“保存并应用”后生效。应用已被卸载时，刷新目录后会在这里标记为“已卸载”，可单独或一键移除。</p>
+          <p class="selected-apps-warning" id="selected-apps-warning" hidden></p>
+          <ul class="pick-chips" id="selected-apps-list" aria-label="已选应用"></ul>
+          <p class="selected-apps-empty" id="selected-apps-empty" hidden>还没有选择应用。在下方目录勾选应用，选好后保存并应用。</p>
+        </article>
+
+        <div class="toolbar apps-toolbar">
+          <div class="search" role="search">
+            <span class="search-icon" aria-hidden="true"><svg class="icon" width="18" height="18"><use href="#i-search"></use></svg></span>
+            <input class="search-input" id="apps-search" type="search" aria-label="搜索应用名称或包名" placeholder="搜索应用名称或包名" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="search-clear" id="apps-search-clear" type="button" aria-label="清除搜索" hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <button class="btn btn-secondary" id="apps-refresh" type="button">
+            <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+            <span data-btn-label>刷新目录</span>
+          </button>
+        </div>
+
+        <div class="segmented" id="apps-filters" role="group" aria-label="应用筛选">
+          <button class="segment" type="button" data-app-filter="all" aria-pressed="true">全部<span class="count" id="count-all">0</span></button>
+          <button class="segment" type="button" data-app-filter="user" aria-pressed="false">用户应用<span class="count" id="count-user">0</span></button>
+          <button class="segment" type="button" data-app-filter="system" aria-pressed="false">系统应用<span class="count" id="count-system">0</span></button>
+        </div>
+
+        <p class="list-meta" id="apps-meta" role="status" aria-live="polite"></p>
+
+        <div class="panel list-panel" id="apps-panel">
+          <ul class="app-list" id="app-list" aria-label="应用目录"></ul>
+          <div id="apps-state"></div>
+        </div>
+
+        <div class="apps-bar" id="apps-bar" hidden>
+          <div class="apps-bar-info">
+            <p class="apps-bar-count" id="apps-count">已选择 0 个</p>
+            <p class="apps-bar-state" id="apps-bar-state">与已保存一致</p>
+          </div>
+          <div class="apps-bar-actions">
+            <button class="btn btn-ghost" id="apps-undo" type="button" disabled><span data-btn-label>撤销</span></button>
+            <button class="btn btn-primary" id="apps-save" type="button" disabled>
+              <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span data-btn-label>保存并应用</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== 订阅 ============================== -->
+      <section class="page subscription-page" id="page-subscription" role="tabpanel" aria-labelledby="tab-subscription" data-page="subscription" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>SUBSCRIPTION · 配置来源</p>
+          <h1 class="page-title">订阅与本地配置</h1>
+          <p class="page-desc">导入 Clash 兼容的 YAML 配置，由本机控制器校验并启用。当前来源只显示类型、主机名或文件名，不回显完整订阅链接。</p>
+        </header>
+
+        <article class="panel source-panel" aria-labelledby="source-heading">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow eyebrow-inline"><span class="eyebrow-mark" aria-hidden="true"></span>CURRENT · 当前配置</p>
+              <h2 class="section-title" id="source-heading">当前配置</h2>
+            </div>
+            <div class="panel-actions" id="source-actions"></div>
+          </div>
+          <div id="source-body"></div>
+          <div class="notice-host" id="source-error" hidden></div>
+        </article>
+
+        <article class="panel import-panel" aria-labelledby="import-heading">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow eyebrow-inline"><span class="eyebrow-mark" aria-hidden="true"></span>IMPORT · 导入</p>
+              <h2 class="section-title" id="import-heading">导入 Clash YAML</h2>
+            </div>
+          </div>
+          <p class="panel-desc">仅支持 Clash YAML（含 <code>proxies</code> 或 <code>proxy-providers</code>）；分享链接或 Base64 订阅需先转换为 Clash YAML。导入会替换当前配置；若内核正在运行，会重启内核。</p>
+
+          <div class="subtabs" role="tablist" aria-label="导入方式">
+            <button class="subtab" id="import-tab-url" type="button" role="tab" aria-selected="true" aria-controls="import-panel-url">订阅链接</button>
+            <button class="subtab" id="import-tab-file" type="button" role="tab" aria-selected="false" aria-controls="import-panel-file" tabindex="-1">本地 YAML</button>
+          </div>
+
+          <div class="import-panel-body" id="import-panel-url" role="tabpanel" aria-labelledby="import-tab-url">
+            <form id="url-form" novalidate autocomplete="off">
+              <div class="field">
+                <label class="field-label" for="sub-url">订阅链接</label>
+                <input class="input" id="sub-url" name="subscription-url" type="url" inputmode="url" placeholder="https://example.com/clash.yaml" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+              </div>
+              <details class="advanced">
+                <summary><span>高级选项</span><span class="advanced-hint">User-Agent（可选）</span></summary>
+                <div class="advanced-body">
+                  <label class="field-label" for="sub-ua">User-Agent</label>
+                  <input class="input" id="sub-ua" name="user-agent" type="text" placeholder="clash.meta" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+                  <p class="field-help">留空时，控制器会依次尝试 Clash 系 UA；填写后只使用该 UA。导入成功后输入框会清空，避免凭据停留在屏幕上。</p>
+                </div>
+              </details>
+              <div class="form-error notice-host" id="url-error" hidden></div>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="url-submit" type="submit">
+                  <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-download"></use></svg></span>
+                  <span data-btn-label>导入并启用</span>
+                </button>
+                <p class="form-note" id="url-status" role="status" aria-live="polite" hidden></p>
+                <p class="form-note">下载与校验最长约 90 秒；失败不会改动当前配置。导入成功后会自动刷新概览与节点。</p>
+              </div>
+            </form>
+            <p class="security-note"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-lock"></use></svg><span>订阅链接包含账号凭据，只保存在本机 root 数据目录；不要分享含订阅地址的截图或日志。</span></p>
+          </div>
+
+          <div class="import-panel-body" id="import-panel-file" role="tabpanel" aria-labelledby="import-tab-file" hidden>
+            <div class="file-field">
+              <input class="sr-only" id="yaml-file" type="file" accept=".yaml,.yml,.txt,application/x-yaml,text/yaml,text/plain">
+              <label class="file-drop" id="file-drop" for="yaml-file">
+                <span class="file-drop-icon" aria-hidden="true"><svg class="icon" width="22" height="22"><use href="#i-upload"></use></svg></span>
+                <span class="file-drop-text"><strong>选择 YAML 文件</strong><span>.yaml / .yml / .txt · 最大 8 MiB</span></span>
+              </label>
+              <div class="file-selected" id="file-selected" hidden>
+                <span class="file-selected-icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-file"></use></svg></span>
+                <span class="file-selected-info"><strong id="file-name"></strong><span id="file-size"></span></span>
+                <button class="icon-btn" id="file-remove" type="button" aria-label="移除已选文件"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-x"></use></svg></button>
+              </div>
+            </div>
+
+            <details class="advanced paste-details" id="paste-details">
+              <summary><span>或粘贴 YAML 文本</span></summary>
+              <div class="advanced-body paste-body">
+                <label class="field-label" for="yaml-text">YAML 内容</label>
+                <textarea class="textarea" id="yaml-text" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="proxies:&#10;  - name: 香港 01&#10;    type: ss&#10;    server: example.com&#10;    port: 443"></textarea>
+                <div class="textarea-meta"><span id="yaml-text-meta">0 字符 · 0 B</span><span>UTF-8 · 最大 8 MiB</span></div>
+                <button class="btn btn-secondary" id="paste-submit" type="button">
+                  <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+                  <span data-btn-label>导入粘贴内容</span>
+                </button>
+              </div>
+            </details>
+
+            <div class="upload-progress" id="upload-progress" hidden role="status" aria-live="polite">
+              <div class="upload-progress-top">
+                <span class="upload-stage" id="upload-stage">准备上传…</span>
+                <span class="upload-percent" id="upload-percent">0%</span>
+              </div>
+              <progress class="mn-progress" id="upload-bar" max="100" value="0" aria-label="上传进度"></progress>
+              <div class="upload-progress-foot">
+                <span id="upload-detail">按原始字节分块上传</span>
+                <button class="btn btn-ghost btn-compact" id="upload-cancel" type="button" hidden>取消上传</button>
+              </div>
+            </div>
+
+            <div class="form-error notice-host" id="file-error" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="file-submit" type="button" disabled>
+                <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                <span data-btn-label>导入并启用</span>
+              </button>
+              <p class="form-note">文件按原始字节切块（每块不超过 48 KiB），逐块串行上传并校验；中文等多字节内容不会被截断。粘贴文本会记录为 <code>pasted-config.yaml</code>。</p>
+            </div>
+            <p class="security-note"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-lock"></use></svg><span>本地 YAML 仅保存在本机；文件名会显示在“当前配置”中，请避免在文件名里写入敏感信息。</span></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============================== 节点 ============================== -->
+      <section class="page nodes-page" id="page-nodes" role="tabpanel" aria-labelledby="tab-nodes" data-page="nodes" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>ROUTES · 出口选择</p>
+          <h1 class="page-title">选择当前出口</h1>
+          <p class="page-desc">全局模式下，所有选中应用都经 GLOBAL 出口访问网络。选择策略组时，最终出口由该组策略决定；选择节点则直接指定出口。</p>
+        </header>
+
+        <article class="panel exit-panel" aria-labelledby="exit-label">
+          <div class="exit-main">
+            <p class="eyebrow eyebrow-inline" id="exit-label"><span class="eyebrow-mark" aria-hidden="true"></span>CURRENT EXIT · 当前出口</p>
+            <h2 class="exit-name" id="exit-name">读取中…</h2>
+            <p class="exit-meta" id="exit-meta">GLOBAL · —</p>
+            <div class="exit-badges" id="exit-badges"></div>
+          </div>
+          <div class="exit-actions">
+            <button class="btn btn-secondary" id="nodes-refresh" type="button">
+              <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span data-btn-label>刷新</span>
+            </button>
+            <button class="btn btn-primary" id="nodes-delay" type="button" disabled>
+              <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-overview"></use></svg></span>
+              <span data-btn-label>测速</span>
+            </button>
+          </div>
+        </article>
+
+        <div class="notice-host" id="nodes-notices" hidden></div>
+
+        <div class="toolbar nodes-toolbar">
+          <div class="search" role="search">
+            <span class="search-icon" aria-hidden="true"><svg class="icon" width="18" height="18"><use href="#i-search"></use></svg></span>
+            <input class="search-input" id="nodes-search" type="search" aria-label="搜索节点、策略组或类型" placeholder="搜索节点、策略组或类型" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="search-clear" id="nodes-search-clear" type="button" aria-label="清除搜索" hidden><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+        </div>
+
+        <div id="nodes-body"></div>
+
+        <p class="footnote nodes-foot"><svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-info"></use></svg><span>GLOBAL 模式下规则不参与选路，所有选中应用都经当前 GLOBAL 出口访问网络；内置的 DIRECT、REJECT 等不可选。</span></p>
+      </section>
+
+      <!-- ============================== 日志 ============================== -->
+      <section class="page logs-page" id="page-logs" role="tabpanel" aria-labelledby="tab-logs" data-page="logs" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>LOGS · 运行记录</p>
+          <h1 class="page-title">服务与内核日志</h1>
+          <p class="page-desc">查看最近的服务日志与 Mihomo 内核日志（新日志在上，进入本页自动刷新）。日志可能包含节点名称、地址与错误堆栈，请勿公开分享；不包含订阅 URL。下载会同时导出两份日志并脱敏 URL/凭据。</p>
+        </header>
+
+        <div class="notice-host" id="logs-notices" hidden></div>
+
+        <div class="logs-toolbar">
+          <div class="subtabs" role="tablist" aria-label="日志文件">
+            <button class="subtab" id="logs-tab-service" type="button" role="tab" aria-selected="true" aria-controls="logs-panel-service" data-log-tab="service">服务日志 <span class="subtab-file">service.log</span></button>
+            <button class="subtab" id="logs-tab-mihomo" type="button" role="tab" aria-selected="false" aria-controls="logs-panel-mihomo" tabindex="-1" data-log-tab="mihomo">Mihomo 内核日志 <span class="subtab-file">mihomo.log</span></button>
+          </div>
+          <div class="logs-actions">
+            <button class="btn btn-ghost btn-compact" id="logs-download" type="button" disabled title="将服务日志与 Mihomo 日志导出为 .log 文件到下载目录">
+              <span class="btn-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span data-btn-label>下载日志</span>
+            </button>
+            <button class="btn btn-ghost btn-compact" id="logs-copy" type="button" disabled>
+              <span class="btn-icon"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-copy"></use></svg></span>
+              <span data-btn-label>复制</span>
+            </button>
+            <button class="btn btn-secondary" id="logs-refresh" type="button">
+              <span class="btn-icon"><svg class="icon" width="17" height="17" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+              <span data-btn-label>刷新日志</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel logs-panel" id="logs-panel-service" role="tabpanel" aria-labelledby="logs-tab-service">
+          <div class="logs-head">
+            <p class="logs-title">服务日志</p>
+            <p class="logs-path" id="logs-path-service">service.log</p>
+          </div>
+          <pre class="log-view is-empty" id="log-service" tabindex="0" aria-label="服务日志内容">正在读取日志…</pre>
+        </div>
+
+        <div class="panel logs-panel" id="logs-panel-mihomo" role="tabpanel" aria-labelledby="logs-tab-mihomo" hidden>
+          <div class="logs-head">
+            <p class="logs-title">Mihomo 内核日志</p>
+            <p class="logs-path" id="logs-path-mihomo">mihomo.log</p>
+          </div>
+          <pre class="log-view is-empty" id="log-mihomo" tabindex="0" aria-label="Mihomo 内核日志内容">正在读取日志…</pre>
+        </div>
+
+        <p class="logs-foot" id="logs-foot">NetLattice Clash v0.1.4 · 进入日志页自动刷新，不实时轮询 · 新日志在上</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>NetLattice Clash <span id="footer-version">v0.1.4</span> · 基于 MagicNet 视觉与设计 · Mihomo 内核</p>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

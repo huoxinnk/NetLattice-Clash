@@ -1,0 +1,17 @@
+# Research fixture: group mixes a built-in DIRECT with `use:` for a provider.
+mixed-port: 0
+mode: global
+tun:
+  enable: false
+proxies: []
+proxy-providers:
+  local:
+    type: file
+    path: local-provider.yaml
+proxy-groups:
+  - name: "混合选择"
+    type: select
+    proxies:
+      - DIRECT
+    use:
+      - local

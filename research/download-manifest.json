@@ -1,0 +1,57 @@
+{
+  "mihomo": {
+    "repo": "MetaCubeX/mihomo",
+    "tag": "v1.19.36",
+    "release_url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+    "official_checksum_asset": false,
+    "note": "Release lists 127 assets; none is a checksum file. Integrity evidence: HTTPS GitHub API asset endpoint; size matches API metadata; SHA256 pinned; independent mirror cross-check matched; gzip CRC on decompression; ELF/version inspection.",
+    "android_asset": {
+      "name": "mihomo-android-arm64-v8-v1.19.36.gz",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-android-arm64-v8-v1.19.36.gz",
+      "size": 24044862,
+      "sha256": "940699606b2e00110db6190615cac44201b7bc58ad3dac9bf5e0466a112782e2",
+      "mirror_crosscheck": {
+        "mirror": "https://gh-proxy.org/",
+        "sha256": "940699606b2e00110db6190615cac44201b7bc58ad3dac9bf5e0466a112782e2",
+        "match": true
+      },
+      "extracted": {
+        "path": "assets/mihomo",
+        "size": 70420856,
+        "sha256": "c6ed981640f62fe43befc6c455558c1b594869ee152199764465ef9b660f0f40"
+      }
+    },
+    "windows_asset": {
+      "name": "mihomo-windows-amd64-v1.19.36.zip",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-v1.19.36.zip",
+      "size": 24829029,
+      "sha256": "be7d4d65be38412824e1e2b0a416ca05ddacaaf74153756b4f0b7285c678cde7",
+      "extracted": "research/windows/mihomo-windows-amd64.exe",
+      "extracted_size": 67503104
+    },
+    "version_output": "Mihomo Meta v1.19.36 windows amd64 with go1.26.12 Thu Dec 24 13:34:34 UTC 2026; Use tags: with_gvisor"
+  },
+  "magicnet": {
+    "repo": "LIghtJUNction/MagicNet",
+    "tag": "v1.9.39",
+    "release_url": "https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.39",
+    "asset_source": "MagicNet-core.zip",
+    "asset_url": "https://github.com/LIghtJUNction/MagicNet/releases/download/v1.9.39/MagicNet-core.zip",
+    "asset_size": 3488720,
+    "asset_sha256": "5aecff13b2457f60901f8f484efb2b3e5cf9ab1b23ac6cffc495b6102987126a",
+    "verified_against_official_SHA256SUMS": true,
+    "jar": {
+      "path": "assets/network-policy-bridge.jar",
+      "size": 13634,
+      "sha256": "a7c8185b58069b26b0b959c59f8908fa2365f6857b5b876e3227897c3d44d0c7",
+      "contents": "classes.dex (DEX 038) containing Lio/github/magicnet/AppCatalogBridge; and NetworkPolicyBridge/CertificatePolicy; no .class entries (built by d8 per magicnet-android scripts/build-network-policy-bridge.sh)"
+    },
+    "source_repository": "LIghtJUNction/magicnet-android",
+    "source_sha": "528c369a5ef600392bf738616f2bc86087af8e1e",
+    "version_code": 10657
+  },
+  "licenses": {
+    "GPL-3.0.txt": "Mihomo LICENSE from v1.19.36 tag (raw.githubusercontent.com/MetaCubeX/mihomo/v1.19.36/LICENSE), sha256 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "MagicNet-LICENSE.txt": "MIT, LIghtJUNction, reference MagicNet-main/LICENSE (identical to magicnet-android-main/LICENSE), sha256 99d019f5e5696f7402fde0ab4148cc94786b4cf89d414ab269baad73769a701c"
+  }
+}

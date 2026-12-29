@@ -1,0 +1,8 @@
+{
+  "request": "15-group-GLOBAL-delay-missing-timeout.json",
+  "http_status": 400,
+  "elapsed_ms": 0.5,
+  "body": {
+    "message": "Body invalid"
+  }
+}

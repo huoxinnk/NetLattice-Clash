@@ -1,0 +1,17 @@
+# Research fixture: group tries to list a provider node directly in `proxies:`
+# without `use:` - expected to FAIL config validation.
+mixed-port: 0
+mode: global
+tun:
+  enable: false
+proxies: []
+proxy-providers:
+  local:
+    type: file
+    path: local-provider.yaml
+proxy-groups:
+  - name: "错误引用"
+    type: select
+    proxies:
+      - "本地节点1"
+      - "本地节点2"

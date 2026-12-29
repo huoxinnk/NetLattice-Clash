@@ -1,0 +1,23 @@
+{
+  "request": "05-proxies-3-DIRECT.json",
+  "http_status": 200,
+  "elapsed_ms": 0.3,
+  "body": {
+    "alive": true,
+    "dialer-proxy": "",
+    "extra": {},
+    "history": [],
+    "id": "82a36766-86f5-4572-9c29-5d10d283f896",
+    "interface": "",
+    "mptcp": false,
+    "name": "DIRECT",
+    "provider-name": "",
+    "routing-mark": 0,
+    "smux": false,
+    "tfo": false,
+    "type": "Direct",
+    "udp": true,
+    "uot": false,
+    "xudp": false
+  }
+}

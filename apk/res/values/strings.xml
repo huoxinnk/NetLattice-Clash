@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NetLattice Clash</string>
+    <string name="err_no_service">NetLattice Clash 模块服务未就绪，请重新刷入模块或重启后再试。</string>
+    <string name="err_request_failed">无法创建 WebUI 启动请求，请重新刷入模块后再试。</string>
+</resources>

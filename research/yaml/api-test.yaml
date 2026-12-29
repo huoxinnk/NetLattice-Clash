@@ -1,0 +1,41 @@
+# Research-only fixture for mihomo v1.19.36 REST API behaviour.
+# Both proxies are intentionally dead (127.0.0.1:1) so delay tests fail fast.
+# TUN is disabled and no listeners are opened on Windows.
+mixed-port: 0
+allow-lan: false
+bind-address: 127.0.0.1
+mode: global
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:19090
+secret: "research-secret"
+
+tun:
+  enable: false
+dns:
+  enable: false
+
+proxies:
+  - name: "节点A"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+  - name: "节点B"
+    type: http
+    server: 127.0.0.1
+    port: 1
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "节点A"
+      - "节点B"
+  - name: "自动选择"
+    type: url-test
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "节点A"
+      - "节点B"

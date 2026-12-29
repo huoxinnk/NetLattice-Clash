@@ -1,0 +1,267 @@
+{
+  "request": "04-proxies.json",
+  "http_status": 200,
+  "elapsed_ms": 0.5,
+  "body": {
+    "proxies": {
+      "COMPATIBLE": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "90d90b80-3f9e-435b-af2b-d3871c45f4b7",
+        "interface": "",
+        "mptcp": false,
+        "name": "COMPATIBLE",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Compatible",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "DIRECT": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "82a36766-86f5-4572-9c29-5d10d283f896",
+        "interface": "",
+        "mptcp": false,
+        "name": "DIRECT",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Direct",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "GLOBAL": {
+        "alive": true,
+        "all": [
+          "DIRECT",
+          "REJECT",
+          "节点A",
+          "节点B",
+          "节点选择",
+          "自动选择"
+        ],
+        "dialer-proxy": "",
+        "emptyFallback": "COMPATIBLE",
+        "extra": {},
+        "hidden": false,
+        "history": [],
+        "icon": "",
+        "interface": "",
+        "mptcp": false,
+        "name": "GLOBAL",
+        "now": "DIRECT",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "testUrl": "",
+        "tfo": false,
+        "type": "Selector",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "PASS": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "00000000-0000-0000-0000-000000000000",
+        "interface": "",
+        "mptcp": false,
+        "name": "PASS",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Pass",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "PASS-RULE": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "00000000-0000-0000-0000-000000000000",
+        "interface": "",
+        "mptcp": false,
+        "name": "PASS-RULE",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "PassRule",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "REJECT": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "665bd724-61f7-4d02-b459-f0b2b9844349",
+        "interface": "",
+        "mptcp": false,
+        "name": "REJECT",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Reject",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "REJECT-DROP": {
+        "alive": true,
+        "dialer-proxy": "",
+        "extra": {},
+        "history": [],
+        "id": "0aa83356-b141-4dac-aa32-a0280b1573c4",
+        "interface": "",
+        "mptcp": false,
+        "name": "REJECT-DROP",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "RejectDrop",
+        "udp": true,
+        "uot": false,
+        "xudp": false
+      },
+      "自动选择": {
+        "alive": true,
+        "all": [
+          "节点A",
+          "节点B"
+        ],
+        "dialer-proxy": "",
+        "emptyFallback": "COMPATIBLE",
+        "expectedStatus": "*",
+        "extra": {},
+        "fixed": "",
+        "hidden": false,
+        "history": [],
+        "icon": "",
+        "interface": "",
+        "mptcp": false,
+        "name": "自动选择",
+        "now": "节点A",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "testUrl": "https://www.gstatic.com/generate_204",
+        "tfo": false,
+        "type": "URLTest",
+        "udp": false,
+        "uot": false,
+        "xudp": false
+      },
+      "节点A": {
+        "alive": false,
+        "dialer-proxy": "",
+        "extra": {
+          "https://www.gstatic.com/generate_204": {
+            "alive": false,
+            "history": [
+              {
+                "time": "2026-12-29T12:41:17.7765567+08:00",
+                "delay": 0
+              }
+            ]
+          }
+        },
+        "history": [
+          {
+            "time": "2026-12-29T12:41:17.7765567+08:00",
+            "delay": 0
+          }
+        ],
+        "id": "69075419-f69b-4320-8bc9-9d4eca70e43d",
+        "interface": "",
+        "mptcp": false,
+        "name": "节点A",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Socks5",
+        "udp": false,
+        "uot": false,
+        "xudp": false
+      },
+      "节点B": {
+        "alive": false,
+        "dialer-proxy": "",
+        "extra": {
+          "https://www.gstatic.com/generate_204": {
+            "alive": false,
+            "history": [
+              {
+                "time": "2026-12-29T12:41:17.7765567+08:00",
+                "delay": 0
+              }
+            ]
+          }
+        },
+        "history": [
+          {
+            "time": "2026-12-29T12:41:17.7765567+08:00",
+            "delay": 0
+          }
+        ],
+        "id": "df6e3a1d-dbc2-484e-8f27-889de2381140",
+        "interface": "",
+        "mptcp": false,
+        "name": "节点B",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "tfo": false,
+        "type": "Http",
+        "udp": false,
+        "uot": false,
+        "xudp": false
+      },
+      "节点选择": {
+        "alive": true,
+        "all": [
+          "节点A",
+          "节点B"
+        ],
+        "dialer-proxy": "",
+        "emptyFallback": "COMPATIBLE",
+        "extra": {},
+        "hidden": false,
+        "history": [],
+        "icon": "",
+        "interface": "",
+        "mptcp": false,
+        "name": "节点选择",
+        "now": "节点A",
+        "provider-name": "",
+        "routing-mark": 0,
+        "smux": false,
+        "testUrl": "",
+        "tfo": false,
+        "type": "Selector",
+        "udp": false,
+        "uot": false,
+        "xudp": false
+      }
+    }
+  }
+}

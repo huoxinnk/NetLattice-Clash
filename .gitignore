@@ -1,0 +1,22 @@
+# 本地构建产物与临时文件
+/build/
+/dist/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地签名材料：请私下备份，不要提交到公开仓库
+/apk/keystore/
+*.p12
+*.jks
+*.keystore
+
+# 大体积研究二进制与本地参考源码：保留在本地，不提交
+/research/windows/
+/research/mihomo-windows-amd64-v1.19.36.zip
+/research/magicnet-release/MagicNet-core.zip
+/research/tmp/
+/research/legacy-scripts/
+/reference/

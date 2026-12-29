@@ -1,0 +1,9 @@
+proxies:
+  - name: "本地节点1"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
+  - name: "本地节点2"
+    type: socks5
+    server: 127.0.0.1
+    port: 1
